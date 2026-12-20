@@ -1,0 +1,646 @@
+/* NadaKita • penyegaran antarmuka web
+   Lapisan ini sengaja terpisah dari style.css agar pemutar dan fitur lama tetap utuh. */
+
+:root {
+  color-scheme: dark;
+  --bg: #101517;
+  --surface: #1b2224;
+  --surface-2: #252e2e;
+  --surface-3: #323b3a;
+  --text: #f4f5ef;
+  --muted: #aab6b1;
+  --line: rgba(223, 239, 226, .10);
+  --primary: #c6ee9d;
+  --primary-strong: #d6f6b4;
+  --on-primary: #172018;
+  --accent: #bca5ed;
+  --danger: #ff8493;
+  --shadow: 0 20px 60px rgba(3, 10, 10, .38);
+  --glass-bg: rgba(23, 31, 31, .83);
+  --glass-bg-strong: rgba(18, 25, 26, .94);
+  --glass-soft: rgba(231, 255, 230, .055);
+  --glass-border: rgba(231, 255, 230, .12);
+  --glass-highlight: rgba(255, 255, 255, .085);
+  --glass-shadow: 0 16px 44px rgba(3, 12, 12, .22);
+  --glass-blur: 20px;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f5f0;
+  --surface: #ffffff;
+  --surface-2: #eef1e9;
+  --surface-3: #dfe7db;
+  --text: #202b26;
+  --muted: #5a6b63;
+  --line: rgba(41, 66, 50, .13);
+  --primary: #427446;
+  --primary-strong: #315f37;
+  --on-primary: #ffffff;
+  --accent: #7057a8;
+  --danger: #bb4356;
+  --shadow: 0 18px 44px rgba(34, 60, 43, .13);
+  --glass-bg: rgba(255, 255, 252, .88);
+  --glass-bg-strong: rgba(255, 255, 252, .96);
+  --glass-soft: rgba(255, 255, 255, .64);
+  --glass-border: rgba(53, 83, 60, .14);
+  --glass-highlight: rgba(255, 255, 255, .8);
+  --glass-shadow: 0 14px 38px rgba(40, 67, 45, .09);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .002em;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  background:
+    linear-gradient(140deg, rgba(12, 21, 22, .82), rgba(12, 21, 22, .54) 48%, rgba(13, 21, 22, .88)),
+    url("icons/ambient.jpg") center / cover no-repeat;
+  opacity: .52;
+}
+html[data-theme="light"] body::before {
+  background:
+    linear-gradient(140deg, rgba(246, 245, 240, .84), rgba(246, 245, 240, .60) 48%, rgba(246, 245, 240, .94)),
+    url("icons/ambient.jpg") center / cover no-repeat;
+  opacity: .38;
+}
+body::after {
+  background:
+    radial-gradient(circle at 8% 3%, color-mix(in srgb, var(--primary) 10%, transparent), transparent 36rem),
+    radial-gradient(circle at 97% 78%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 34rem);
+}
+body.has-track .ambient-track { opacity: .12; }
+body.is-library-view.has-track .ambient-track,
+body.is-search-view.has-track .ambient-track { opacity: .055; }
+html[data-theme="light"] body.has-track .ambient-track { opacity: .07; }
+html[data-theme="light"] body.is-library-view.has-track .ambient-track,
+html[data-theme="light"] body.is-search-view.has-track .ambient-track { opacity: .035; }
+
+h1, h2, h3, .brand, .mobile-welcome h1, .stat-card strong {
+  font-family: "Outfit", "DM Sans", system-ui, sans-serif;
+}
+.eyebrow {
+  color: var(--primary);
+  font-size: .66rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.eyebrow-line {
+  display: inline-block;
+  width: 35px;
+  height: 1px;
+  margin: 0 0 3px 7px;
+  background: currentColor;
+  opacity: .55;
+}
+.title-period { color: var(--primary); }
+.section-heading h2 {
+  font-family: "Outfit", "DM Sans", system-ui, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 650;
+  letter-spacing: -.03em;
+}
+.helper-text { line-height: 1.65; }
+
+/* Navigasi dan kontrol: lebih tenang, tetap jelas saat disentuh. */
+.topbar {
+  border-color: var(--line);
+  background: var(--glass-bg-strong);
+  box-shadow: 0 8px 30px rgba(6, 16, 14, .09);
+}
+.brand { font-weight: 700; letter-spacing: -.045em; }
+.brand-logo { width: 38px; height: 38px; }
+.desktop-top-title { font-family: "Outfit", system-ui, sans-serif; font-weight: 650; }
+.mode-switch {
+  padding: 4px;
+  border-color: var(--glass-border);
+  background: var(--glass-soft);
+  box-shadow: none;
+}
+.mode-switch button { font-weight: 700; }
+.mode-switch button.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--primary) 19%, transparent);
+}
+.primary-button {
+  box-shadow: 0 7px 20px color-mix(in srgb, var(--primary) 16%, transparent);
+  letter-spacing: .005em;
+}
+.text-button { font-weight: 750; }
+.text-button:hover { color: var(--primary-strong); }
+.icon-button:hover { background: color-mix(in srgb, var(--primary) 10%, var(--surface-2)); }
+
+.desktop-sidebar {
+  border-right-color: var(--line);
+  background: var(--glass-bg-strong);
+  box-shadow: 12px 0 35px rgba(0, 0, 0, .06);
+}
+.sidebar-brand { margin-bottom: 37px; font-size: 1.42rem; }
+.sidebar-logo-mark { width: 44px; height: 44px; }
+.sidebar-nav button, .sidebar-collection button {
+  min-height: 48px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  font-size: .87rem;
+  font-weight: 650;
+}
+.sidebar-nav button.active {
+  border-color: color-mix(in srgb, var(--primary) 24%, transparent);
+  background: color-mix(in srgb, var(--primary) 11%, var(--surface));
+  color: var(--primary);
+  box-shadow: none;
+}
+.sidebar-collection { border-top: 1px solid var(--line); padding-top: 23px; }
+.sidebar-collection p { font-size: .63rem; }
+.sidebar-profile { background: var(--glass-soft); box-shadow: none; }
+.sidebar-profile strong { font-size: .77rem; }
+.sidebar-profile small { font-size: .65rem; }
+.glass-side-card {
+  border-color: var(--glass-border);
+  border-radius: 19px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+}
+.now-playing-card > img { border-radius: 14px; }
+.bottom-nav {
+  border-radius: 19px;
+  background: var(--glass-bg-strong);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .18);
+}
+.bottom-nav button.active {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  box-shadow: none;
+}
+.player-sheet.is-mini {
+  border-radius: 18px;
+  background: var(--glass-bg-strong);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .22);
+}
+.app-dialog { border-radius: 22px; background: var(--glass-bg-strong); }
+
+/* Tombol tema: ikon matahari/bulan saling bergeser dan memutar. */
+#themeToggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 44px;
+  overflow: visible;
+  border: 1px solid var(--glass-border);
+  border-radius: 13px;
+  background: var(--glass-soft);
+  box-shadow: none;
+}
+#themeToggle:hover {
+  border-color: color-mix(in srgb, var(--primary) 50%, var(--glass-border));
+  background: color-mix(in srgb, var(--primary) 11%, var(--glass-bg));
+}
+#themeToggle::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -9px;
+  border: 1px solid var(--primary);
+  border-radius: 23px;
+  opacity: 0;
+  pointer-events: none;
+}
+#themeToggle.is-flipping::before { animation: theme-halo .72s ease-out both; }
+@keyframes theme-halo {
+  0% { opacity: .56; transform: scale(.74); }
+  100% { opacity: 0; transform: scale(1.38); }
+}
+.theme-toggle-icons { position: relative; display: grid; place-items: center; width: 25px; height: 25px; }
+.theme-toggle-icons .icon {
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.8;
+  transition: opacity .42s ease, transform .52s cubic-bezier(.2,.75,.18,1);
+}
+.theme-sun { opacity: 1; transform: translateY(0) rotate(0); }
+.theme-moon { opacity: 0; transform: translateY(16px) rotate(55deg); }
+html[data-theme="light"] .theme-sun { opacity: 0; transform: translateY(-16px) rotate(-55deg); }
+html[data-theme="light"] .theme-moon { opacity: 1; transform: translateY(0) rotate(0); }
+.theme-toggle-copy { display: none; align-items: flex-start; flex-direction: column; line-height: 1.15; text-align: left; }
+.theme-toggle-copy small { color: var(--muted); font-size: .53rem; font-weight: 800; letter-spacing: .11em; }
+.theme-toggle-copy strong { margin-top: 3px; color: var(--text); font-size: .75rem; font-weight: 700; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+html.theme-snapshotting *, html.theme-snapshotting *::before, html.theme-snapshotting *::after {
+  transition: none !important;
+}
+html.theme-color-tween body,
+html.theme-color-tween body::before,
+html.theme-color-tween body::after,
+html.theme-color-tween .topbar,
+html.theme-color-tween .desktop-sidebar,
+html.theme-color-tween .glass-side-card,
+html.theme-color-tween .hero,
+html.theme-color-tween .mode-switch,
+html.theme-color-tween .mode-switch button,
+html.theme-color-tween .bottom-nav,
+html.theme-color-tween .library-heading,
+html.theme-color-tween .stats-grid,
+html.theme-color-tween .track-list,
+html.theme-color-tween .track-item,
+html.theme-color-tween .playlist-grid,
+html.theme-color-tween .playlist-card,
+html.theme-color-tween .player-sheet,
+html.theme-color-tween .app-dialog,
+html.theme-color-tween .primary-button,
+html.theme-color-tween .secondary-button,
+html.theme-color-tween .search-form,
+html.theme-color-tween .personalization-card {
+  transition: background-color .58s ease, color .58s ease, border-color .58s ease, box-shadow .58s ease, opacity .58s ease !important;
+}
+
+/* Beranda tetap memakai artwork NadaKita, tetapi dengan kontras yang lebih lembut. */
+.hero {
+  border-color: var(--glass-border);
+  border-radius: 25px;
+  background-image:
+    linear-gradient(100deg, rgba(13, 22, 23, .96) 0%, rgba(13, 22, 23, .83) 51%, rgba(13, 22, 23, .34) 100%),
+    url("icons/ambient.jpg");
+  box-shadow: 0 18px 46px rgba(2, 12, 11, .16);
+}
+html[data-theme="light"] .hero {
+  background-image:
+    linear-gradient(100deg, rgba(250, 251, 244, .97) 0%, rgba(250, 251, 244, .86) 52%, rgba(250, 251, 244, .46) 100%),
+    url("icons/ambient.jpg");
+}
+.hero h1 { font-weight: 650; line-height: 1.07; letter-spacing: -.055em; }
+.hero > .hero-copy > p:not(.eyebrow) { color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.hero-disc { opacity: .65; }
+.hero-disc span {
+  width: 85px;
+  height: 85px;
+  border-width: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+.mobile-welcome h1 { font-weight: 650; letter-spacing: -.055em; }
+.recommendation-card {
+  border-radius: 18px;
+  box-shadow: 0 8px 27px rgba(0, 0, 0, .11);
+  transition: transform .22s, border-color .22s, background-color .22s;
+}
+.recommendation-card:hover { border-color: color-mix(in srgb, var(--primary) 35%, var(--glass-border)); transform: translateY(-3px); }
+.recommendation-card .recommendation-cover { border-radius: 12px; }
+.collection-cover { border-radius: 17px; box-shadow: 0 9px 22px rgba(0, 0, 0, .12); }
+.collection-card:hover .collection-cover { transform: translateY(-3px); }
+.search-form { border-radius: 15px; background: var(--glass-bg); }
+.search-form input { font-size: .92rem; }
+.personalization-card { background: var(--glass-bg); }
+
+/* Daftar lagu standar juga satu kolom, tanpa tumpukan kartu berbayang. */
+#view-search .track-list, #view-library .track-list,
+#playlistDetailDialog .track-list, #queueDialog .track-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+#desktopHomeTracks.has-tracks, #searchResults.has-tracks {
+  gap: 0;
+  padding: 5px;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+#desktopHomeTracks .track-item, #searchResults .track-item {
+  min-height: 72px;
+  padding: 8px 12px;
+  border-color: transparent;
+  border-radius: 11px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#desktopHomeTracks .track-item:not(:last-child),
+#searchResults .track-item:not(:last-child) { border-bottom-color: var(--line); }
+#desktopHomeTracks .track-item:hover, #searchResults .track-item:hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  box-shadow: none;
+}
+#desktopHomeTracks .track-item.is-current, #searchResults .track-item.is-current {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+  box-shadow: none;
+}
+#desktopHomeTracks .track-cover, #searchResults .track-cover { width: 52px; height: 52px; border-radius: 9px; }
+#desktopHomeTracks .track-title, #searchResults .track-title { font-size: .92rem; }
+#desktopHomeTracks .track-artist, #searchResults .track-artist { font-size: .78rem; }
+
+/* LIBRARY • satu lagu per baris, termasuk playlist, favorit, unduhan dan riwayat. */
+#view-library .library-heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 171px;
+  margin: 5px 0 0;
+  padding: 27px 30px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 23px;
+  background:
+    linear-gradient(110deg, color-mix(in srgb, var(--primary) 10%, var(--glass-bg-strong)), var(--glass-bg) 67%, color-mix(in srgb, var(--accent) 8%, var(--glass-bg)));
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.library-heading::after {
+  content: "";
+  position: absolute;
+  right: -85px;
+  top: -135px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 39px color-mix(in srgb, var(--primary) 4%, transparent),
+              0 0 0 80px color-mix(in srgb, var(--accent) 4%, transparent);
+  opacity: .85;
+  pointer-events: none;
+}
+.library-heading > * { position: relative; z-index: 1; }
+.library-heading-copy { min-width: 0; }
+#view-library .library-heading h1 {
+  font-size: clamp(2.7rem, 5vw, 3.75rem);
+  font-weight: 660;
+  line-height: 1;
+  letter-spacing: -.062em;
+}
+.library-lead { margin: 11px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.5; }
+#newPlaylistButton { white-space: nowrap; box-shadow: 0 8px 21px color-mix(in srgb, var(--primary) 18%, transparent); }
+#newPlaylistButton .icon { width: 18px; height: 18px; }
+
+#view-library .stats-grid {
+  gap: 0;
+  margin: 14px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 17px;
+  background: var(--glass-bg);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+#view-library .stat-card {
+  min-width: 0;
+  padding: 15px 23px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+#view-library .stat-card:last-child { border-right: 0; }
+#view-library .stat-card strong { color: var(--text); font-size: 1.65rem; font-weight: 660; line-height: 1.1; }
+#view-library .stat-card span { margin-top: 3px; font-size: .72rem; }
+
+.library-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 22px 0 2px;
+  padding: 2px 1px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.library-shortcuts::-webkit-scrollbar { display: none; }
+.library-shortcuts-label {
+  flex: 0 0 auto;
+  margin-right: 5px;
+  color: var(--muted);
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.library-shortcuts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  min-height: 39px;
+  padding: 7px 13px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  color: var(--text);
+  font-size: .77rem;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+  transition: background-color .2s, border-color .2s, transform .2s;
+}
+.library-shortcuts button:hover {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--glass-border));
+  background: color-mix(in srgb, var(--primary) 12%, var(--glass-bg));
+  transform: translateY(-2px);
+}
+.library-shortcuts button:active { transform: scale(.96); }
+.library-shortcuts .icon { width: 16px; height: 16px; stroke-width: 1.8; color: var(--primary); }
+
+#view-library .library-section { margin-top: 35px; scroll-margin-top: 92px; }
+#view-library .library-section .section-heading { align-items: flex-end; margin-bottom: 14px; }
+#view-library .library-section .eyebrow { margin: 0 0 5px; color: var(--muted); font-size: .62rem; }
+#view-library .library-section h2 { display: flex; align-items: baseline; gap: 10px; font-size: 1.52rem; font-weight: 650; }
+.section-count { color: var(--muted); font-family: "DM Sans", sans-serif; font-size: .73rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+#view-library .library-section .text-button { min-height: 36px; align-self: flex-end; }
+#view-library #offlineSummary { margin: -3px 0 6px; }
+#view-library #offlineStorageHint { margin: 0 0 13px; opacity: .84; }
+
+#view-library .track-list.has-tracks,
+.app-dialog .track-list.has-tracks {
+  gap: 0;
+  padding: 5px;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+#view-library .library-row, .app-dialog .library-row {
+  min-height: 74px;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color .19s, border-color .19s;
+}
+#view-library .library-row:not(:last-child),
+.app-dialog .library-row:not(:last-child) { border-bottom-color: var(--line); }
+#view-library .library-row:hover, .app-dialog .library-row:hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+  box-shadow: none;
+}
+#view-library .library-row.is-current, .app-dialog .library-row.is-current {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--primary) 11%, transparent);
+  box-shadow: none;
+}
+.library-row.is-current .track-title, .library-row.is-current .track-index { color: var(--primary); }
+.library-row .track-index {
+  flex: 0 0 31px;
+  width: 31px;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.library-row .track-play { gap: 13px; }
+.library-row .track-cover { width: 53px; height: 53px; border: 0; border-radius: 9px; box-shadow: 0 4px 12px rgba(0, 0, 0, .16); }
+.library-row .track-play-indicator { border-radius: 9px; }
+.library-row .track-title { font-size: .94rem; font-weight: 700; line-height: 1.4; }
+.library-row .track-artist { margin-top: 3px; font-size: .77rem; }
+.library-row .track-source-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 92px;
+  width: 92px;
+  padding: 0 6px;
+  color: var(--muted);
+  font-size: .72rem;
+  white-space: nowrap;
+}
+.library-row .source-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: var(--primary); }
+.library-row .track-source-tag.youtube .source-dot { background: var(--accent); }
+.library-row .track-mobile-source { display: none; }
+.library-row .track-duration { flex: 0 0 48px; width: 48px; font-size: .75rem; text-align: right; }
+.library-row > .icon-button { width: 40px; height: 44px; flex: 0 0 40px; }
+.library-row > .icon-button:hover { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+#view-library .empty-state, #view-library .loading {
+  padding: 23px 24px;
+  border: 1px solid var(--glass-border);
+  border-radius: 17px;
+  background: var(--glass-bg);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, .06);
+  text-align: left;
+}
+#view-library .empty-state strong { font-family: "Outfit", sans-serif; font-size: 1.03rem; font-weight: 650; }
+
+/* Playlist juga satu baris per entri, dengan artwork di sebelah judul. */
+#view-library .playlist-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+#view-library .playlist-grid.has-playlists {
+  padding: 5px;
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+#view-library .playlist-card {
+  display: flex;
+  align-items: center;
+  min-height: 73px;
+  gap: 14px;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color .19s;
+}
+#view-library .playlist-card:not(:last-child) { border-bottom-color: var(--line); }
+#view-library .playlist-card:hover { border-color: transparent; background: color-mix(in srgb, var(--primary) 8%, transparent); }
+#view-library .playlist-card-icon {
+  flex: 0 0 53px;
+  width: 53px;
+  height: 53px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--accent) 20%, var(--surface));
+}
+#view-library .playlist-card-icon img { width: 100%; height: 100%; object-fit: cover; }
+#view-library .playlist-card-copy { display: block; flex: 1; min-width: 0; margin: 0; }
+#view-library .playlist-card-copy strong, #view-library .playlist-card-copy small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#view-library .playlist-card-copy strong { font-size: .94rem; font-weight: 700; }
+#view-library .playlist-card-copy small { margin-top: 4px; color: var(--muted); font-size: .76rem; }
+#view-library .playlist-card-arrow { margin: 0 7px 0 0; color: var(--muted); font-size: 1.5rem; line-height: 1; }
+#view-library .playlist-card:hover .playlist-card-arrow { color: var(--primary); }
+
+/* Daftar di dialog tetap rapih, tak melebihi lebar jendela modal. */
+.app-dialog .library-row .track-index,
+.app-dialog .library-row .track-source-tag { display: none; }
+.app-dialog .library-row .track-mobile-source { display: inline; }
+.app-dialog .library-row .track-duration { display: none; }
+.app-dialog .library-row .track-cover { width: 46px; height: 46px; }
+.app-dialog .library-row { min-height: 62px; padding: 7px 9px; }
+
+@media (min-width: 1024px) {
+  #themeToggle { width: auto; min-width: 107px; gap: 8px; padding: 0 11px; }
+  .theme-toggle-copy { display: flex; }
+  body.is-library-view .desktop-right, body.is-search-view .desktop-right { display: none; }
+  body.is-library-view .desktop-content-wrap,
+  body.is-search-view .desktop-content-wrap { grid-template-columns: minmax(0, 1fr); max-width: 1410px; }
+  body.is-library-view main,
+  body.is-search-view main { width: 100%; max-width: 1050px; margin: 0 auto; }
+  #view-library .library-section { margin-top: 41px; }
+}
+
+@media (max-width: 700px) {
+  .library-row .track-index, .library-row .track-source-tag, .library-row .track-duration { display: none; }
+  .library-row .track-mobile-source { display: inline; }
+  .library-row .track-play { gap: 10px; }
+  .library-row .track-cover { width: 49px; height: 49px; }
+  #view-library .library-row { min-height: 68px; padding: 7px 6px; gap: 4px; }
+  #view-library .library-row > .icon-button { width: 38px; flex-basis: 38px; }
+  .app-dialog .library-row > .icon-button { width: 36px; flex-basis: 36px; }
+  .library-shortcuts-label { display: none; }
+}
+
+@media (max-width: 470px) {
+  #view-library .library-heading { min-height: 151px; padding: 22px 18px; gap: 8px; }
+  #view-library .library-heading h1 { font-size: 2.45rem; }
+  .library-heading::after { right: -190px; opacity: .6; }
+  .library-lead { max-width: 205px; margin-top: 9px; font-size: .75rem; }
+  #newPlaylistButton { min-height: 42px; padding: 8px 11px; font-size: .72rem; }
+  #newPlaylistButton .icon { width: 17px; height: 17px; }
+  #view-library .stat-card { padding: 13px 13px; }
+  #view-library .stat-card strong { font-size: 1.42rem; }
+  #view-library .stat-card span { font-size: .69rem; }
+  #view-library .library-section { margin-top: 31px; }
+  #view-library .library-section h2 { gap: 7px; font-size: 1.34rem; }
+  #view-library .library-section .text-button { font-size: .75rem; white-space: nowrap; }
+  .section-count { font-size: .65rem; }
+  .library-shortcuts { margin-top: 18px; }
+  .library-shortcuts button { min-height: 38px; font-size: .73rem; }
+}
+
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .topbar, .desktop-sidebar, #view-library .library-heading,
+  #view-library .stats-grid, #view-library .track-list.has-tracks,
+  #view-library .playlist-grid.has-playlists, #searchResults.has-tracks,
+  #desktopHomeTracks.has-tracks, .app-dialog .track-list.has-tracks {
+    background: var(--surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #themeToggle.is-flipping::before { animation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
